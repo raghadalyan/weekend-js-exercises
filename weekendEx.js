@@ -75,3 +75,47 @@ function basicOp(operation, value1, value2) {
     case '/': return value1 / value2;
   }
 }
+// ==============================
+// Ex3.1 – Growth Of Population
+// ==============================
+// Start with population p0
+// Each year:
+// 1) population increases by percent
+// 2) aug people are added
+// Count how many full years are needed
+// until population is >= p
+function nb_year(p0, percent, aug, p) {
+  let years = 0;
+  let population = p0;
+
+  // Convert percent to decimal (e.g. 2 → 0.02)
+  percent = percent / 100;
+
+  // Keep growing the population year by year
+  while (population < p) {
+    population += population * percent + aug;
+    population = Math.floor(population); // population is an integer
+    years++;
+  }
+
+  return years;
+}
+
+// ==============================
+// Ex3.2 – People on the Bus
+// ==============================
+// Each stop has:
+// [people getting on, people getting off]
+// Add people who enter
+// Subtract people who leave
+// Final result is how many people stay on the bus
+function number(busStops) {
+  let people = 0;
+
+  for (let stop of busStops) {
+    people += stop[0]; // people get on
+    people -= stop[1]; // people get off
+  }
+
+  return people;
+}
